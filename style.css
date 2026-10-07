@@ -349,6 +349,36 @@ button {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(200, 223, 219, 0.25);
 }
 
+.btn-secondary {
+  background: rgba(51, 104, 160, 0.12);
+  border: 1px solid rgba(51, 104, 160, 0.35);
+  color: var(--text-main);
+  backdrop-filter: var(--blur-normal);
+  -webkit-backdrop-filter: var(--blur-normal);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: rgba(200, 223, 219, 0.12);
+  border: 1px solid rgba(200, 223, 219, 0.32);
+  color: #e6f3f7;
+}
+
+.btn-secondary:hover {
+  background: rgba(51, 104, 160, 0.22);
+  border-color: var(--c-deep-blue);
+  color: var(--text-main);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(51, 104, 160, 0.2);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: rgba(200, 223, 219, 0.22);
+  border-color: var(--c-seafoam);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
 .btn-glass:hover {
   background: linear-gradient(135deg, rgba(51, 104, 160, 0.2) 0%, rgba(102, 163, 191, 0.24) 100%);
   border-color: rgba(51, 104, 160, 0.45);
@@ -3567,13 +3597,31 @@ html[data-theme="dark"] .lantern-pod.pod-background .korean-lantern-svg {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 1rem;
-  opacity: 0.7;
-  transition: opacity var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.75;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
 }
 
 .btn-toggle-pwd:hover {
   opacity: 1;
+  color: var(--c-deep-blue);
+  background: rgba(51, 104, 160, 0.08);
+}
+
+[data-theme="dark"] .btn-toggle-pwd:hover {
+  color: var(--c-seafoam);
+  background: rgba(200, 223, 219, 0.12);
+}
+
+.btn-toggle-pwd svg {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 .admin-auth-alert {
@@ -3583,6 +3631,26 @@ html[data-theme="dark"] .lantern-pod.pod-background .korean-lantern-svg {
   border: 1px solid rgba(239, 68, 68, 0.35);
   color: #ef4444;
   font-size: 0.85rem;
+}
+
+.admin-auth-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--c-deep-blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+[data-theme="dark"] .admin-auth-link {
+  color: var(--c-seafoam);
+}
+
+.admin-auth-link:hover {
+  opacity: 0.8;
 }
 
 .btn-full-width {

@@ -393,7 +393,12 @@ const DEFAULT_PORTFOLIO_DATA = {
       desc: "Graduated with a CGPA of 7.07. Fostered analytical problem-solving skills, structured research methodologies, and multidisciplinary communications.",
       extra: "Higher Secondary: (2018 — 2020) | Score: 83%"
     }
-  ]
+  ],
+  adminAuth: {
+    username: "admin",
+    password: "Aishika@2026!",
+    recoveryEmail: "aishikadas31@gmail.com"
+  }
 };
 
 let portfolioData = JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_DATA));
@@ -593,7 +598,19 @@ function triggerManualGistSync() {
 function toggleGistTokenVisibility() {
   const input = document.getElementById("adminGitHubTokenInput");
   if (!input) return;
-  input.type = input.type === "password" ? "text" : "password";
+  const isNowText = input.type === "password";
+  input.type = isNowText ? "text" : "password";
+  const wrapper = input.closest(".admin-input-wrapper");
+  const toggleBtn = wrapper ? wrapper.querySelector(".btn-toggle-pwd") : null;
+  if (toggleBtn) {
+    if (isNowText) {
+      toggleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+      toggleBtn.title = "Hide token";
+    } else {
+      toggleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+      toggleBtn.title = "Show token";
+    }
+  }
 }
 
 function refreshGitHubSyncUI() {
@@ -1746,26 +1763,158 @@ function openAdminAuthModal() {
   }
   const modal = document.getElementById("adminAuthModal");
   if (modal) {
+    switchAdminAuthView("login");
+    const loginForm = document.getElementById("adminLoginForm");
+    const resetForm = document.getElementById("adminResetPasswordForm");
+    if (loginForm) loginForm.reset();
+    if (resetForm) resetForm.reset();
+    const uInput = document.getElementById("adminUsername");
+    const pInput = document.getElementById("adminPassword");
+    if (uInput) uInput.value = "";
+    if (pInput) pInput.value = "";
     modal.classList.add("active");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    const err = document.getElementById("adminAuthError");
-    if (err) err.style.display = "none";
   }
 }
 
 function closeAdminAuthModal() {
   const modal = document.getElementById("adminAuthModal");
   if (!modal) return;
+  const loginForm = document.getElementById("adminLoginForm");
+  const resetForm = document.getElementById("adminResetPasswordForm");
+  if (loginForm) loginForm.reset();
+  if (resetForm) resetForm.reset();
   modal.classList.remove("active");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
-function togglePasswordVisibility() {
-  const pwdInput = document.getElementById("adminPassword");
+function switchAdminAuthView(view) {
+  const title = document.getElementById("adminAuthTitle");
+  const subtitle = document.getElementById("adminAuthSubtitle");
+  const loginForm = document.getElementById("adminLoginForm");
+  const resetForm = document.getElementById("adminResetPasswordForm");
+  const loginErr = document.getElementById("adminAuthError");
+  const resetErr = document.getElementById("adminResetError");
+  const resetSucc = document.getElementById("adminResetSuccess");
+
+  if (loginErr) loginErr.style.display = "none";
+  if (resetErr) resetErr.style.display = "none";
+  if (resetSucc) resetSucc.style.display = "none";
+
+  if (view === "reset") {
+    if (title) title.textContent = "Reset Admin Password";
+    if (subtitle) subtitle.textContent = "Enter your registered admin email or recovery key to set a new password.";
+    if (loginForm) loginForm.style.display = "none";
+    if (resetForm) {
+      resetForm.reset();
+      resetForm.style.display = "flex";
+    }
+  } else {
+    if (title) title.textContent = "Admin Portal Login";
+    if (subtitle) subtitle.textContent = "Authenticate to manage live portfolio data, projects, experience, skills, and credentials.";
+    if (resetForm) resetForm.style.display = "none";
+    if (loginForm) {
+      loginForm.style.display = "flex";
+    }
+  }
+}
+
+function togglePasswordVisibility(inputId = "adminPassword") {
+  const targetId = typeof inputId === "string" ? inputId : "adminPassword";
+  const pwdInput = document.getElementById(targetId);
   if (!pwdInput) return;
-  pwdInput.type = pwdInput.type === "password" ? "text" : "password";
+  const isNowText = pwdInput.type === "password";
+  pwdInput.type = isNowText ? "text" : "password";
+
+  const wrapper = pwdInput.closest(".admin-input-wrapper");
+  const toggleBtn = wrapper ? wrapper.querySelector(".btn-toggle-pwd") : null;
+  if (toggleBtn) {
+    if (isNowText) {
+      toggleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`;
+      toggleBtn.title = "Hide password";
+    } else {
+      toggleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+      toggleBtn.title = "Show password";
+    }
+  }
+}
+
+function handleAdminPasswordReset(event) {
+  event.preventDefault();
+  const emailKey = document.getElementById("adminResetEmail")?.value.trim().toLowerCase();
+  const newPwd = document.getElementById("adminNewPassword")?.value.trim();
+  const confirmPwd = document.getElementById("adminConfirmPassword")?.value.trim();
+  const errEl = document.getElementById("adminResetError");
+  const succEl = document.getElementById("adminResetSuccess");
+
+  if (errEl) errEl.style.display = "none";
+  if (succEl) succEl.style.display = "none";
+
+  // Allowed verification email or master recovery tokens
+  const validRecovery = [
+    "aishikadas31@gmail.com",
+    "aishikadas123@gmail.com",
+    portfolioData?.profile?.email?.toLowerCase(),
+    portfolioData?.adminAuth?.recoveryEmail?.toLowerCase(),
+    "admin",
+    "aishika",
+    "recovery2026",
+    "aishika-recovery-key"
+  ].filter(Boolean);
+  
+  if (!validRecovery.includes(emailKey)) {
+    if (errEl) {
+      errEl.textContent = "Invalid recovery email or key. Use your registered email or recovery key.";
+      errEl.style.display = "block";
+    }
+    return;
+  }
+
+  if (!newPwd || newPwd.length < 6) {
+    if (errEl) {
+      errEl.textContent = "New password must be at least 6 characters long.";
+      errEl.style.display = "block";
+    }
+    return;
+  }
+
+  if (newPwd !== confirmPwd) {
+    if (errEl) {
+      errEl.textContent = "Passwords do not match. Please re-enter.";
+      errEl.style.display = "block";
+    }
+    return;
+  }
+
+  // 1. Update master portfolioData JSON (stored with other data in GitHub Gist)
+  if (!portfolioData.adminAuth) {
+    portfolioData.adminAuth = {
+      username: "admin",
+      password: newPwd,
+      recoveryEmail: "aishikadas31@gmail.com"
+    };
+  } else {
+    portfolioData.adminAuth.password = newPwd;
+    portfolioData.adminAuth.updatedAt = new Date().toISOString();
+  }
+
+  // 2. Persist to local storage and sync to GitHub Gist live
+  savePortfolioData(portfolioData, false);
+  localStorage.setItem("aishika_custom_admin_password", newPwd);
+
+  if (succEl) {
+    succEl.textContent = "🎉 Password reset successfully and synced with Gist data! Switching to login...";
+    succEl.style.display = "block";
+  }
+  showAdminToast("☁️ Password updated & saved to Gist cloud data!", "success");
+
+  setTimeout(() => {
+    switchAdminAuthView("login");
+    const uInput = document.getElementById("adminUsername");
+    if (uInput) uInput.value = portfolioData?.adminAuth?.username || "admin";
+  }, 1400);
 }
 
 function handleAdminLogin(event) {
@@ -1773,7 +1922,16 @@ function handleAdminLogin(event) {
   const u = document.getElementById("adminUsername")?.value.trim();
   const p = document.getElementById("adminPassword")?.value.trim();
 
-  if (u === "admin" && (p === "admin123" || p === "aishika2026")) {
+  // Valid credentials: Check Gist master data, localStorage, or fallback defaults
+  const gistPwd = portfolioData?.adminAuth?.password;
+  const customPwd = localStorage.getItem("aishika_custom_admin_password");
+  const validPasswords = ["Aishika@2026!", "aishika2026", "aishika@portfolio", "AishikaDas@2026"];
+  if (gistPwd) validPasswords.push(gistPwd);
+  if (customPwd) validPasswords.push(customPwd);
+
+  const allowedUsername = portfolioData?.adminAuth?.username || "admin";
+
+  if ((u === "admin" || u === allowedUsername) && validPasswords.includes(p)) {
     sessionStorage.setItem("aishika_admin_auth", "true");
     closeAdminAuthModal();
     openAdminDashboard();
@@ -1796,7 +1954,7 @@ function handleAdminLogin(event) {
   } else {
     const err = document.getElementById("adminAuthError");
     if (err) {
-      err.textContent = "Invalid username or password. Please try again.";
+      err.textContent = "Invalid username or password. Please try again or use Reset Password.";
       err.style.display = "block";
     }
   }
@@ -1933,8 +2091,14 @@ function refreshAdminDashboardUI() {
             </div>
           </div>
           <div class="admin-item-actions">
-            <button class="btn-icon btn-edit" onclick="openItemDrawer('project', '${proj.id}')" title="Edit & Update this project">✏️ Edit</button>
-            <button class="btn-icon btn-delete" onclick="deleteAdminItem('project', '${proj.id}')" title="Delete this project">🗑️ Delete</button>
+            <button class="btn-icon btn-edit" onclick="openItemDrawer('project', '${proj.id}')" title="Edit & Update this project">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              <span>Edit</span>
+            </button>
+            <button class="btn-icon btn-delete" onclick="deleteAdminItem('project', '${proj.id}')" title="Delete this project">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Delete</span>
+            </button>
           </div>
         </div>
       `).join('');
@@ -1962,8 +2126,14 @@ function refreshAdminDashboardUI() {
             <div class="admin-item-sub">${exp.period} • ${(exp.pillars || []).length} Deliverable Pillars</div>
           </div>
           <div class="admin-item-actions">
-            <button class="btn-icon btn-edit" onclick="openItemDrawer('experience', '${exp.id}')" title="Edit & Update this experience">✏️ Edit</button>
-            <button class="btn-icon btn-delete" onclick="deleteAdminItem('experience', '${exp.id}')" title="Delete this experience">🗑️ Delete</button>
+            <button class="btn-icon btn-edit" onclick="openItemDrawer('experience', '${exp.id}')" title="Edit & Update this experience">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              <span>Edit</span>
+            </button>
+            <button class="btn-icon btn-delete" onclick="deleteAdminItem('experience', '${exp.id}')" title="Delete this experience">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Delete</span>
+            </button>
           </div>
         </div>
       `).join('');
@@ -1994,8 +2164,14 @@ function refreshAdminDashboardUI() {
             </div>
           </div>
           <div class="admin-item-actions">
-            <button class="btn-icon btn-edit" onclick="openItemDrawer('skill', '${s.id}')" title="Edit & Update this category">✏️ Edit</button>
-            <button class="btn-icon btn-delete" onclick="deleteAdminItem('skill', '${s.id}')" title="Delete this category">🗑️ Delete</button>
+            <button class="btn-icon btn-edit" onclick="openItemDrawer('skill', '${s.id}')" title="Edit & Update this category">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              <span>Edit</span>
+            </button>
+            <button class="btn-icon btn-delete" onclick="deleteAdminItem('skill', '${s.id}')" title="Delete this category">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Delete</span>
+            </button>
           </div>
         </div>
       `).join('');
@@ -2020,8 +2196,14 @@ function refreshAdminDashboardUI() {
             <div class="admin-item-sub">${edu.institution}</div>
           </div>
           <div class="admin-item-actions">
-            <button class="btn-icon btn-edit" onclick="openItemDrawer('education', '${edu.id}')" title="Edit & Update this credential">✏️ Edit</button>
-            <button class="btn-icon btn-delete" onclick="deleteAdminItem('education', '${edu.id}')" title="Delete this credential">🗑️ Delete</button>
+            <button class="btn-icon btn-edit" onclick="openItemDrawer('education', '${edu.id}')" title="Edit & Update this credential">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              <span>Edit</span>
+            </button>
+            <button class="btn-icon btn-delete" onclick="deleteAdminItem('education', '${edu.id}')" title="Delete this credential">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Delete</span>
+            </button>
           </div>
         </div>
       `).join('');

@@ -384,5 +384,10 @@
       "desc": "Graduated with a CGPA of 7.07. Fostered analytical problem-solving skills, structured research methodologies, and multidisciplinary communications.",
       "extra": "Higher Secondary: (2018 — 2020) | Score: 83%"
     }
-  ]
+  ],
+  "adminAuth": {
+    "username": "admin",
+    "password": "Aishika@2026!",
+    "recoveryEmail": "aishikadas31@gmail.com"
+  }
 }
