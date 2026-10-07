@@ -40,8 +40,8 @@
   <!-- Dynamic Roaming Interactive Fireflies Canvas (Dark Mode) -->
   <canvas id="firefliesCanvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Minimal Mandala Tapestry Background -->
-  <div class="mandala-bg-tapestry" aria-hidden="true"></div>
+  <!-- Interactive Architectural Wavy Lines Canvas (Illuminated Dynamic Hover Glow) -->
+  <canvas id="contourWavesCanvas" class="contour-waves-bg" aria-hidden="true"></canvas>
 
   <!-- Navigation Bar (Solid Opaque, Zero Transparency) -->
   <header class="navbar">
@@ -60,6 +60,7 @@
           <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#credentials" class="nav-link">Qualifications</a></li>
+
         </ul>
       </nav>
 
@@ -111,17 +112,17 @@
           </span>
         </div> -->
 
-        <h1 class="hero-title">
-          Hi, I'm <span class="gradient-highlight">Aishika Das</span>
+        <h1 class="hero-title" id="heroTitle">
+          Hi, I'm <span class="gradient-highlight" id="heroName">Aishika Das</span>
         </h1>
 
-        <div class="hero-roles">
+        <div class="hero-roles" id="heroRoles">
           <span class="role-item">UI/UX Designer</span>
           <span class="role-dot">❖</span>
           <span class="role-item">Prompt Engineer</span>
         </div>
 
-        <p class="hero-bio">
+        <p class="hero-bio" id="heroBio">
           I turn complex systems into clear, intuitive digital experiences.<br>
           From enterprise SaaS and data dashboards to scalable design systems, I design with both people and
           clarity in mind.<br>
@@ -153,9 +154,9 @@
         </div>
 
         <!-- Contact Chips -->
-        <div class="hero-contact-chips">
-          <div class="contact-chip-glass" onclick="copyContactInfo('aishikadas31@gmail.com', 'Email copied!')"
-            title="Click to copy email">
+        <div class="hero-contact-chips" id="heroContactChips">
+          <div class="contact-chip-glass" id="heroEmailChip"
+            onclick="copyContactInfo('aishikadas31@gmail.com', 'Email copied!')" title="Click to copy email">
             <span class="asian-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 stroke-linejoin="round">
@@ -163,9 +164,9 @@
                 <polyline points="22,6 12,13 2,6" />
               </svg>
             </span>
-            <span>aishikadas31@gmail.com</span>
+            <span id="heroEmailText">aishikadas31@gmail.com</span>
           </div>
-          <div class="contact-chip-glass" onclick="copyContactInfo('9836751669', 'Phone copied!')"
+          <div class="contact-chip-glass" id="heroPhoneChip" onclick="copyContactInfo('9836751669', 'Phone copied!')"
             title="Click to copy phone">
             <span class="asian-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -174,10 +175,10 @@
                   d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
             </span>
-            <span>+91 9836751669</span>
+            <span id="heroPhoneText">+91 9836751669</span>
           </div>
           <a href="https://linkedin.com/in/aishika-das/" target="_blank" rel="noopener noreferrer"
-            class="contact-chip-glass">
+            class="contact-chip-glass" id="heroLinkedinChip">
             <span class="asian-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 stroke-linejoin="round">
@@ -185,7 +186,7 @@
                   d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
               </svg>
             </span>
-            <span>in/aishika-das</span>
+            <span id="heroLinkedinText">in/aishika-das</span>
           </a>
         </div>
       </div>
@@ -376,7 +377,7 @@
   <section id="about" class="section">
     <div class="container">
       <div class="section-head">
-        <div class="section-tagline">
+        <div class="section-tagline" id="aboutTagline">
           <span class="asian-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
               stroke-linejoin="round">
@@ -384,10 +385,11 @@
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </span>
-          Philosophy & Background
+          <span id="aboutTaglineText">Philosophy & Background</span>
         </div>
-        <h2 class="section-heading">About Me</h2>
-        <p class="section-subtext">Designing at the intersection of human intuition, systemic architecture, and
+        <h2 class="section-heading" id="aboutHeading">About Me</h2>
+        <p class="section-subtext" id="aboutSubtext">Designing at the intersection of human intuition, systemic
+          architecture, and
           intelligent workflow automation.</p>
       </div>
 
@@ -396,15 +398,16 @@
         <div class="about-story-card">
           <div class="about-story-header">
             <div class="about-avatar-emblem">
-              <span>AD</span>
+              <span id="aboutAvatarInitials">AD</span>
             </div>
             <div>
-              <h3 class="about-story-title">Crafting Purposeful Digital Experiences</h3>
-              <p class="about-story-subtitle">UI/UX Designer & Prompt Engineer • Kolkata, India</p>
+              <h3 class="about-story-title" id="aboutStoryTitle">Crafting Purposeful Digital Experiences</h3>
+              <p class="about-story-subtitle" id="aboutStorySubtitle">UI/UX Designer & Prompt Engineer • Kolkata, India
+              </p>
             </div>
           </div>
 
-          <div class="about-story-body">
+          <div class="about-story-body" id="aboutStoryBody">
             <p>
               I am a UI/UX Designer dedicated to turning dense workflows into calm, intuitive digital environments. My
               design practice is anchored in empathetic user research, structured information architecture, and scalable
@@ -419,7 +422,7 @@
           </div>
 
           <!-- 3 Philosophy Highlights -->
-          <div class="about-pillars-grid">
+          <div class="about-pillars-grid" id="aboutPillarsGrid">
             <div class="about-pillar-item">
               <div class="about-pillar-icon">
                 <span class="asian-icon">
@@ -490,7 +493,7 @@
               </span>
               Core Focus Areas
             </h4>
-            <div class="about-tags-cloud">
+            <div class="about-tags-cloud" id="aboutFocusAreas">
               <span class="glass-tag">Enterprise SaaS</span>
               <span class="glass-tag">Data Dashboards</span>
               <span class="glass-tag">Design Systems</span>
@@ -514,7 +517,7 @@
               </span>
               Quick Overview
             </h4>
-            <ul class="about-facts-list">
+            <ul class="about-facts-list" id="aboutFactsList">
               <li>
                 <span class="fact-label">Experience</span>
                 <strong class="fact-val">1.5+ Years (Industry & Apprenticeship)</strong>
@@ -556,19 +559,22 @@
   <!-- Selected Work Section -->
   <section id="work" class="section">
     <div class="container">
-      <div class="section-head">
-        <div class="section-tagline">
-          <span class="asian-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M12 3c1.5 3 4 5.5 4 8.5 0 2.5-1.8 4.5-4 4.5s-4-2-4-4.5C8 8.5 10.5 6 12 3z" />
-              <path d="M12 16c-3 0-6.5-1.5-8-4 1.5 4 5 7 8 7s6.5-3 8-7c-1.5 2.5-5 4-8 4z" />
-            </svg>
-          </span>
-          Portfolio Gallery
+      <div class="section-head section-head-with-action">
+        <div>
+          <div class="section-tagline">
+            <span class="asian-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3c1.5 3 4 5.5 4 8.5 0 2.5-1.8 4.5-4 4.5s-4-2-4-4.5C8 8.5 10.5 6 12 3z" />
+                <path d="M12 16c-3 0-6.5-1.5-8-4 1.5 4 5 7 8 7s6.5-3 8-7c-1.5 2.5-5 4-8 4z" />
+              </svg>
+            </span>
+            Portfolio Gallery
+          </div>
+          <h2 class="section-heading">Featured Projects & Case Studies</h2>
+          <p class="section-subtext">Enterprise SaaS dashboards, systems architecture, and digital interfaces.</p>
         </div>
-        <h2 class="section-heading">Featured Projects & Case Studies</h2>
-        <p class="section-subtext">Enterprise SaaS dashboards, systems architecture, and digital interfaces.</p>
+
       </div>
 
       <!-- Carousel Controls & Filter Bar -->
@@ -614,22 +620,25 @@
   <!-- Experience Section -->
   <section id="experience" class="section">
     <div class="container">
-      <div class="section-head">
-        <div class="section-tagline">
-          <span class="asian-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M12 2L3 7h18L12 2zM5 7v14M19 7v14M2 13h20M9 21v-5h6v5" />
-            </svg>
-          </span>
-          Work History
+      <div class="section-head section-head-with-action">
+        <div>
+          <div class="section-tagline">
+            <span class="asian-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 2L3 7h18L12 2zM5 7v14M19 7v14M2 13h20M9 21v-5h6v5" />
+              </svg>
+            </span>
+            Work History
+          </div>
+          <h2 class="section-heading">Professional Experience</h2>
+          <p class="section-subtext">Enterprise design engineering, mobile & web product design, component architecture,
+            and generative AI research workflows.</p>
         </div>
-        <h2 class="section-heading">Professional Experience</h2>
-        <p class="section-subtext">Enterprise design engineering, mobile & web product design, component architecture,
-          and generative AI research workflows.</p>
+
       </div>
 
-      <div class="experience-list" style="display:flex; flex-direction:column; gap:1.75rem;">
+      <div class="experience-list" id="experienceList" style="display:flex; flex-direction:column; gap:1.75rem;">
         <!-- 1. Habot Connect DMCC -->
         <div class="experience-glass-box">
           <div class="exp-top-row">
@@ -850,22 +859,25 @@
   <!-- Skills Matrix Section -->
   <section id="skills" class="section">
     <div class="container">
-      <div class="section-head">
-        <div class="section-tagline">
-          <span class="asian-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M18 2l4 4-10 10H8v-4L18 2zM3 21h18" />
-            </svg>
-          </span>
-          Capabilities
+      <div class="section-head section-head-with-action">
+        <div>
+          <div class="section-tagline">
+            <span class="asian-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18 2l4 4-10 10H8v-4L18 2zM3 21h18" />
+              </svg>
+            </span>
+            Capabilities
+          </div>
+          <h2 class="section-heading">Skills & Tooling Matrix</h2>
+          <p class="section-subtext">Multidisciplinary expertise across UI/UX design, design systems engineering, and
+            generative AI workflows.</p>
         </div>
-        <h2 class="section-heading">Skills & Tooling Matrix</h2>
-        <p class="section-subtext">Multidisciplinary expertise across UI/UX design, design systems engineering, and
-          generative AI workflows.</p>
+
       </div>
 
-      <div class="skills-matrix-grid">
+      <div class="skills-matrix-grid" id="skillsMatrixGrid">
         <!-- 1. UI/UX Design (Featured Card) -->
         <div class="skills-category-glass card-featured-ui">
           <div class="skill-cat-head">
@@ -1018,22 +1030,25 @@
   <!-- Credentials Section -->
   <section id="credentials" class="section">
     <div class="container">
-      <div class="section-head">
-        <div class="section-tagline">
-          <span class="asian-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <circle cx="12" cy="8" r="6" />
-              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-            </svg>
-          </span>
-          Qualifications
+      <div class="section-head section-head-with-action">
+        <div>
+          <div class="section-tagline">
+            <span class="asian-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </span>
+            Qualifications
+          </div>
+          <h2 class="section-heading">Education & Credentials</h2>
+          <p class="section-subtext">Verified academic qualifications and professional design credentials.</p>
         </div>
-        <h2 class="section-heading">Education & Credentials</h2>
-        <p class="section-subtext">Verified academic qualifications and professional design credentials.</p>
+
       </div>
 
-      <div class="edu-cards-grid">
+      <div class="edu-cards-grid" id="eduCardsGrid">
         <div class="edu-card-glass">
           <div class="edu-icon-glass">
             <span class="asian-icon" style="width:24px;height:24px;">
@@ -1100,7 +1115,7 @@
             </div>
             <div class="channel-info-text">
               <span class="channel-label">Email</span>
-              <strong class="channel-val">aishikadas31@gmail.com</strong>
+              <strong class="channel-val" id="contactEmailVal">aishikadas31@gmail.com</strong>
             </div>
           </div>
 
@@ -1117,12 +1132,12 @@
             </div>
             <div class="channel-info-text">
               <span class="channel-label">Phone</span>
-              <strong class="channel-val">+91 9836751669</strong>
+              <strong class="channel-val" id="contactPhoneVal">+91 9836751669</strong>
             </div>
           </div>
 
           <a href="https://linkedin.com/in/aishika-das/" target="_blank" rel="noopener noreferrer"
-            class="contact-channel-glass">
+            class="contact-channel-glass" id="contactLinkedinLink">
             <div class="channel-icon-glass">
               <span class="asian-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -1134,7 +1149,7 @@
             </div>
             <div class="channel-info-text">
               <span class="channel-label">LinkedIn</span>
-              <strong class="channel-val">in/aishika-das</strong>
+              <strong class="channel-val" id="contactLinkedinVal">in/aishika-das</strong>
             </div>
           </a>
 
@@ -1149,14 +1164,14 @@
             </div>
             <div class="channel-info-text">
               <span class="channel-label">Location</span>
-              <strong class="channel-val">Kolkata, India</strong>
+              <strong class="channel-val" id="contactLocationVal">Kolkata, India</strong>
             </div>
           </div>
         </div>
 
         <div class="contact-actions-row">
           <a href="mailto:aishikadas31@gmail.com?subject=UI%2FUX%20Design%20Opportunity%20-%20Aishika%20Das&body=Hi%20Aishika%2C%0A%0AI%20came%20across%20your%20design%20portfolio%20and%20would%20love%20to%20discuss%20an%20opportunity%20or%20project%20with%20you.%0A%0ADetails%3A%0A-%20Company%20%2F%20Organization%3A%20%0A-%20Project%20Scope%20%2F%20Role%3A%20%0A-%20Timeline%3A%20%0A%0ALooking%20forward%20to%20connecting!%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D"
-            class="btn btn-primary" title="Launch default email app with preset message">
+            class="btn btn-primary" id="contactDirectEmailBtn" title="Launch default email app with preset message">
             <span class="asian-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 stroke-linejoin="round">
@@ -1190,12 +1205,15 @@
   <!-- Footer -->
   <footer class="site-footer-glass">
     <div class="container footer-flex">
-      <div>© 2026 <strong>Aishika Das</strong>. UI/UX Designer & Prompt Engineer.</div>
+      <div id="footerCopyright">© 2026 <strong>Aishika Das</strong>. UI/UX Designer & Prompt Engineer.</div>
       <div class="footer-links-row">
         <a href="#hero">Back to Top ↑</a>
-        <a href="https://linkedin.com/in/aishika-das/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a
-          href="mailto:aishikadas31@gmail.com?subject=UI%2FUX%20Design%20Opportunity%20-%20Aishika%20Das&body=Hi%20Aishika%2C%0A%0AI%20came%20across%20your%20design%20portfolio%20and%20would%20love%20to%20discuss%20an%20opportunity%20or%20project%20with%20you.%0A%0ADetails%3A%0A-%20Company%20%2F%20Organization%3A%20%0A-%20Project%20Scope%20%2F%20Role%3A%20%0A-%20Timeline%3A%20%0A%0ALooking%20forward%20to%20connecting!%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D">Email</a>
+        <a href="https://linkedin.com/in/aishika-das/" target="_blank" rel="noopener noreferrer"
+          id="footerLinkedinLink">LinkedIn</a>
+        <a href="mailto:aishikadas31@gmail.com" id="footerEmailLink">Email</a>
+        <!-- Subtle Admin Link -->
+        <a href="javascript:void(0)" class="footer-admin-link" id="openAdminLoginBtn" onclick="openAdminAuthModal()"
+          title="Admin Control Center">Admin</a>
       </div>
     </div>
   </footer>
@@ -1207,7 +1225,444 @@
     </div>
   </div>
 
-  <script src="script.js?v=2.8"></script>
+  <!-- Admin Auth Modal -->
+  <div id="adminAuthModal" class="admin-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-auth-card">
+      <button class="admin-modal-close" onclick="closeAdminAuthModal()" aria-label="Close Admin Modal">✕</button>
+      <div class="admin-auth-header">
+        <div class="admin-auth-icon-wrap">
+          <span class="asian-icon" style="width:28px;height:28px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+        </div>
+        <h3>Admin Portal Login</h3>
+        <p>Authenticate to manage live portfolio data, projects, experience, skills, and credentials.</p>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="admin-auth-form">
+        <div class="admin-form-group">
+          <label for="adminUsername">Username</label>
+          <div class="admin-input-wrapper">
+            <input type="text" id="adminUsername" placeholder="Enter admin username" required autocomplete="username"
+              value="admin">
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="adminPassword">Password</label>
+          <div class="admin-input-wrapper">
+            <input type="password" id="adminPassword" placeholder="Enter admin password" required
+              autocomplete="current-password" value="admin123">
+            <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility()"
+              title="Toggle visibility">👁️</button>
+          </div>
+        </div>
+
+        <div id="adminAuthError" class="admin-auth-alert" style="display:none;"></div>
+
+        <div class="admin-auth-footer-actions">
+          <button type="submit" class="btn btn-primary btn-full-width" id="adminLoginSubmitBtn">
+            <span>Login to Dashboard</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Admin Dashboard Modal -->
+  <div id="adminDashboardModal" class="admin-dashboard-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-dashboard-container">
+      <!-- Top Header -->
+      <header class="admin-dash-topbar">
+        <div class="admin-dash-brand">
+          <div class="admin-brand-emblem" id="adminBrandEmblem">AD</div>
+          <div class="admin-dash-brand-text">
+            <h2>Portfolio Admin Dashboard</h2>
+            <div class="admin-dash-sync-status">
+              <span class="status-pulse-dot"></span>
+              <span id="adminSyncStatusText">Connected to Master JSON State</span>
+            </div>
+          </div>
+        </div>
+        <div class="admin-dash-top-actions">
+          <button class="btn btn-sm btn-glass" onclick="previewLiveSite()">Preview Site</button>
+          <button class="btn btn-sm btn-glass" onclick="exportPortfolioJSON()">Export JSON</button>
+          <button class="btn btn-sm btn-glass" onclick="openImportModal()">Import JSON</button>
+          <button class="btn btn-sm btn-glass btn-logout" onclick="handleAdminLogout()">Logout</button>
+          <button class="admin-dash-close-btn" onclick="closeAdminDashboard()">✕</button>
+        </div>
+      </header>
+
+      <!-- Body Layout (Sidebar + Content Panels) -->
+      <div class="admin-dash-body">
+        <aside class="admin-dash-sidebar">
+          <nav class="admin-nav-list">
+            <button class="admin-nav-item active" id="navBtn-profile" onclick="switchAdminTab('profile')">Profile &
+              Hero</button>
+            <button class="admin-nav-item" id="navBtn-about" onclick="switchAdminTab('about')">About Me</button>
+            <button class="admin-nav-item" id="navBtn-projects" onclick="switchAdminTab('projects')">
+              <span>Projects & Case Studies</span>
+              <span class="admin-nav-badge" id="adminProjectsCountBadge">8</span>
+            </button>
+            <button class="admin-nav-item" id="navBtn-experience" onclick="switchAdminTab('experience')">
+              <span>Experience</span>
+              <span class="admin-nav-badge" id="adminExpCountBadge">3</span>
+            </button>
+            <button class="admin-nav-item" id="navBtn-skills" onclick="switchAdminTab('skills')">
+              <span>Skills & Tooling</span>
+              <span class="admin-nav-badge" id="adminSkillsCountBadge">4</span>
+            </button>
+            <button class="admin-nav-item" id="navBtn-education"
+              onclick="switchAdminTab('education')">Education</button>
+            <button class="admin-nav-item" id="navBtn-json" onclick="switchAdminTab('json')">Raw JSON Editor</button>
+            <button class="admin-nav-item" id="navBtn-sync" onclick="switchAdminTab('sync')">
+              <span>GitHub Cloud Sync</span>
+              <span class="admin-nav-badge" id="adminGistSyncBadge"
+                style="background:rgba(46, 229, 157, 0.15); color:#2ee59d;">Live Gist</span>
+            </button>
+          </nav>
+        </aside>
+
+        <main class="admin-dash-content">
+          <!-- 1. Profile & Hero Panel -->
+          <section id="adminTab-profile" class="admin-tab-panel active">
+            <div class="admin-panel-head">
+              <div>
+                <h3>Profile & Hero Configuration</h3>
+                <p>Edit hero banner titles, roles, bio summary, contact points, and identity branding.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="saveAdminProfile()">💾 Save Profile</button>
+            </div>
+
+            <div class="admin-form-section">
+              <h4>Identity & Contact Channels</h4>
+              <div class="admin-form-grid">
+                <div class="admin-form-group">
+                  <label for="adminProfileName">Full Name</label>
+                  <input type="text" id="adminProfileName" placeholder="e.g. Aishika Das">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminProfileRole">Primary Role / Title</label>
+                  <input type="text" id="adminProfileRole" placeholder="e.g. UI/UX Designer & Prompt Engineer">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminProfileLocation">Location</label>
+                  <input type="text" id="adminProfileLocation" placeholder="e.g. Kolkata, India">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminProfileEmail">Email Address</label>
+                  <input type="email" id="adminProfileEmail" placeholder="e.g. aishikadas31@gmail.com">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminProfilePhone">Phone (Formatted)</label>
+                  <input type="text" id="adminProfilePhone" placeholder="e.g. +91 9836751669">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminProfileLinkedin">LinkedIn Username / Text</label>
+                  <input type="text" id="adminProfileLinkedin" placeholder="e.g. in/aishika-das">
+                </div>
+                <div class="admin-form-group full-width">
+                  <label for="adminProfileLinkedinUrl">LinkedIn Full Profile URL</label>
+                  <input type="url" id="adminProfileLinkedinUrl" placeholder="https://linkedin.com/in/aishika-das/">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminProfileAvatar">Avatar Initials</label>
+                  <input type="text" id="adminProfileAvatar" placeholder="AD" maxlength="4">
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-section">
+              <h4>Hero Banner & Bio</h4>
+              <div class="admin-form-grid">
+                <div class="admin-form-group full-width">
+                  <label for="adminProfileHeroBio">Hero Bio Paragraph (supports multiline)</label>
+                  <textarea id="adminProfileHeroBio" rows="4" placeholder="Hero bio description..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-actions">
+              <button class="btn btn-primary" onclick="saveAdminProfile()">💾 Save & Update Profile Changes</button>
+            </div>
+          </section>
+
+          <!-- 2. About Me Panel -->
+          <section id="adminTab-about" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>About Me & Philosophy</h3>
+                <p>Manage background narrative, design philosophy pillars, and quick facts.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="saveAdminAbout()">💾 Save About</button>
+            </div>
+
+            <div class="admin-form-section">
+              <h4>Section Headers & Story</h4>
+              <div class="admin-form-grid">
+                <div class="admin-form-group">
+                  <label for="adminAboutTagline">Section Tagline</label>
+                  <input type="text" id="adminAboutTagline" placeholder="Philosophy & Background">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminAboutHeading">Section Heading</label>
+                  <input type="text" id="adminAboutHeading" placeholder="About Me">
+                </div>
+                <div class="admin-form-group full-width">
+                  <label for="adminAboutSubtext">Section Subtext</label>
+                  <input type="text" id="adminAboutSubtext" placeholder="Subtext description...">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminAboutStoryTitle">Story Card Title</label>
+                  <input type="text" id="adminAboutStoryTitle" placeholder="Story title...">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminAboutStorySubtitle">Story Card Subtitle</label>
+                  <input type="text" id="adminAboutStorySubtitle" placeholder="Story subtitle...">
+                </div>
+                <div class="admin-form-group full-width">
+                  <label for="adminAboutBio1">Bio Paragraph 1</label>
+                  <textarea id="adminAboutBio1" rows="3"></textarea>
+                </div>
+                <div class="admin-form-group full-width">
+                  <label for="adminAboutBio2">Bio Paragraph 2</label>
+                  <textarea id="adminAboutBio2" rows="3"></textarea>
+                </div>
+                <div class="admin-form-group full-width">
+                  <label for="adminAboutFocusAreas">Focus Areas (Comma separated)</label>
+                  <input type="text" id="adminAboutFocusAreas"
+                    placeholder="Enterprise SaaS, Data Dashboards, Design Systems, etc.">
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-section">
+              <h4>Philosophy Pillars (3 Items)</h4>
+              <div class="admin-form-grid">
+                <div class="admin-form-group">
+                  <label for="adminPillar1Title">Pillar 1 Title</label>
+                  <input type="text" id="adminPillar1Title">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminPillar1Desc">Pillar 1 Description</label>
+                  <textarea id="adminPillar1Desc" rows="2"></textarea>
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminPillar2Title">Pillar 2 Title</label>
+                  <input type="text" id="adminPillar2Title">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminPillar2Desc">Pillar 2 Description</label>
+                  <textarea id="adminPillar2Desc" rows="2"></textarea>
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminPillar3Title">Pillar 3 Title</label>
+                  <input type="text" id="adminPillar3Title">
+                </div>
+                <div class="admin-form-group">
+                  <label for="adminPillar3Desc">Pillar 3 Description</label>
+                  <textarea id="adminPillar3Desc" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-actions">
+              <button class="btn btn-primary" onclick="saveAdminAbout()">💾 Save & Update About Changes</button>
+            </div>
+          </section>
+
+          <!-- 3. Projects Panel -->
+          <section id="adminTab-projects" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>Projects & Case Studies</h3>
+                <p>Manage showcased portfolio projects, metrics, case study challenges, and Figma links.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openItemDrawer('project')">➕ Add New Project</button>
+            </div>
+            <div class="admin-items-list" id="adminProjectsList"></div>
+          </section>
+
+          <!-- 4. Experience Panel -->
+          <section id="adminTab-experience" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>Professional Experience</h3>
+                <p>Manage work history entries, company roles, timeline tenures, and key deliverables.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openItemDrawer('experience')">➕ Add New
+                Experience</button>
+            </div>
+            <div class="admin-items-list" id="adminExpList"></div>
+          </section>
+
+          <!-- 5. Skills Panel -->
+          <section id="adminTab-skills" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>Skills & Tooling Matrix</h3>
+                <p>Manage capability clusters, badge categories, tool stacks, and design standards.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openItemDrawer('skill')">➕ Add New Category</button>
+            </div>
+            <div class="admin-items-list" id="adminSkillsList"></div>
+          </section>
+
+          <!-- 6. Education Panel -->
+          <section id="adminTab-education" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>Education & Credentials</h3>
+                <p>Manage academic degrees, Google certifications, and verified credentials.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openItemDrawer('education')">➕ Add New Credential</button>
+            </div>
+            <div class="admin-items-list" id="adminEduList"></div>
+          </section>
+
+          <!-- 7. Raw JSON Editor Panel -->
+          <section id="adminTab-json" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>Raw JSON Master State Editor</h3>
+                <p>Directly inspect, edit, validate, export, or import the complete portfolio schema.</p>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button class="btn btn-glass btn-sm" onclick="formatRawJSONEditor()">Format JSON</button>
+                <button class="btn btn-primary btn-sm" onclick="saveRawJSONEditor()">💾 Save & Apply JSON</button>
+              </div>
+            </div>
+            <div class="admin-json-editor-wrap">
+              <textarea id="adminRawJsonTextarea" spellcheck="false" placeholder="Loading master JSON..."></textarea>
+              <div class="admin-json-toolbar">
+                <div class="admin-json-actions-left">
+                  <button class="btn btn-glass btn-sm" onclick="loadRawJSONEditor()">Reset to Current</button>
+                  <button class="btn btn-glass btn-sm" onclick="copyRawJSONToClipboard()">Copy JSON</button>
+                </div>
+                <div id="adminJsonStatusText" class="admin-json-status">Ready</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. GitHub Gist Cloud Sync Panel -->
+          <section id="adminTab-sync" class="admin-tab-panel">
+            <div class="admin-panel-head">
+              <div>
+                <h3>GitHub Gist Real-Time Cloud Sync</h3>
+                <p>Configure 2-way live sync so every edit made in this dashboard automatically patches your hosted
+                  Gist.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="triggerManualGistSync()">☁️ Sync Now</button>
+            </div>
+
+            <div class="admin-form-section">
+              <h4>Gist Endpoint Information</h4>
+              <div class="admin-form-grid">
+                <div class="admin-form-group">
+                  <label>Gist ID</label>
+                  <input type="text" value="b893b4cb31d112170977bee8acdc576e" readonly style="opacity:0.85;">
+                </div>
+                <div class="admin-form-group">
+                  <label>Gist Filename</label>
+                  <input type="text" value="ADP data" readonly style="opacity:0.85;">
+                </div>
+                <div class="admin-form-group full-width">
+                  <label>Public Live Fetch URL</label>
+                  <input type="text"
+                    value="https://gist.githubusercontent.com/zavedAli/b893b4cb31d112170977bee8acdc576e/raw/ADP%20data"
+                    readonly style="opacity:0.85;">
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-form-section">
+              <h4>GitHub Personal Access Token (PAT)</h4>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1.25rem; line-height:1.5;">
+                To allow the dashboard to write back to your GitHub Gist, provide a GitHub token with the
+                <code>gist</code> permission. The token is stored locally in your browser and used exclusively to patch
+                your Gist.
+              </p>
+              <div class="admin-form-grid">
+                <div class="admin-form-group full-width">
+                  <label for="adminGitHubTokenInput">GitHub Personal Access Token</label>
+                  <div class="admin-input-wrapper">
+                    <input type="password" id="adminGitHubTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                    <button type="button" class="btn-toggle-pwd" onclick="toggleGistTokenVisibility()"
+                      title="Toggle visibility">👁️</button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-top:1.25rem;">
+                <div style="display:flex; gap:0.65rem;">
+                  <button class="btn btn-primary" onclick="saveGitHubGistToken()">💾 Save Token & Test Sync</button>
+                  <button id="adminGistRemoveTokenBtn" class="btn btn-glass" onclick="removeGitHubGistToken()"
+                    style="display:none; color:#ef4444;">Disconnect</button>
+                </div>
+                <a href="https://github.com/settings/tokens/new?scopes=gist&description=Portfolio+Admin+CMS"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" style="text-decoration:none;">
+                  🔗 Generate GitHub Token (1-Click)
+                </a>
+              </div>
+
+              <div id="adminGistTokenStatusText" style="margin-top:1rem; font-size:0.88rem; color:var(--text-muted);">
+                Checking sync status...
+              </div>
+              <div id="adminGistLastSyncText" style="margin-top:0.4rem; font-size:0.82rem; color:var(--text-muted);">
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Item Editor Drawer Modal (Reusable for Project, Exp, Skill, Edu) -->
+  <div id="adminItemDrawerModal" class="admin-drawer-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-drawer-card">
+      <div class="admin-drawer-header">
+        <h3 id="adminDrawerTitle">Edit Item</h3>
+        <button class="admin-modal-close" onclick="closeItemDrawer()">✕</button>
+      </div>
+      <form id="adminDrawerForm" onsubmit="handleDrawerSubmit(event)">
+        <div class="admin-drawer-body" id="adminDrawerDynamicBody"></div>
+        <div class="admin-drawer-footer">
+          <button type="button" class="btn btn-glass btn-sm" onclick="closeItemDrawer()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="adminDrawerSaveBtn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Admin Control Center Button -->
+  <!-- <button id="floatingAdminBtn" class="floating-admin-btn" onclick="openAdminAuthModal()"
+    aria-label="Open Admin Dashboard" title="Admin CMS: Add, Update, and Save Content (Alt+A)">
+    <span class="floating-admin-pulse"></span>
+    <span class="asian-icon" style="width:16px;height:16px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+        </path>
+      </svg>
+    </span>
+    <span class="floating-admin-label">Admin CMS</span>
+    <span class="floating-admin-kbd">Alt+A</span>
+  </button> -->
+
+  <!-- Hidden File Input for JSON Import -->
+  <input type="file" id="adminJsonFileInput" accept=".json" style="display:none" onchange="handleImportJSON(event)">
+
+  <!-- Admin Toast Container -->
+  <div id="adminToastContainer" class="admin-toast-container"></div>
+
+  <script src="script.js?v=3.3"></script>
 </body>
 
 </html>

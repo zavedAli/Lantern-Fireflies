@@ -1,0 +1,388 @@
+{
+  "profile": {
+    "name": "Aishika Das",
+    "role": "UI/UX Designer & Prompt Engineer",
+    "location": "Kolkata, India",
+    "email": "aishikadas31@gmail.com",
+    "phone": "+91 9836751669",
+    "phoneRaw": "9836751669",
+    "linkedin": "in/aishika-das",
+    "linkedinUrl": "https://linkedin.com/in/aishika-das/",
+    "heroTagline": "UI/UX Designer & Prompt Engineer",
+    "heroBio": "I turn complex systems into clear, intuitive digital experiences.\nFrom enterprise SaaS and data dashboards to scalable design systems, I design with both people and clarity in mind.\nCurious by nature and detail-driven by design, I explore how UX, systems thinking, and AI can create better ways to work.",
+    "avatarInitials": "AD"
+  },
+  "about": {
+    "tagline": "Philosophy & Background",
+    "heading": "About Me",
+    "subtext": "Designing at the intersection of human intuition, systemic architecture, and intelligent workflow automation.",
+    "title": "Crafting Purposeful Digital Experiences",
+    "subtitle": "UI/UX Designer & Prompt Engineer • Kolkata, India",
+    "bioParagraphs": [
+      "I am a UI/UX Designer dedicated to turning dense workflows into calm, intuitive digital environments. My design practice is anchored in empathetic user research, structured information architecture, and scalable atomic component systems.",
+      "Currently at Habot Connect DMCC, I craft enterprise SaaS dashboards, internal corporate tooling, and responsive web platforms. Alongside interface design, I specialize in Prompt Engineering — structuring context frameworks and prompt architectures for Gemini and NotebookLM to supercharge UX research, data extraction, and executive decision flows."
+    ],
+    "pillars": [
+      {
+        "title": "Human-Centered Clarity",
+        "desc": "Prioritizing cognitive ease, ergonomic navigation, and accessible WCAG AA standards in every interface."
+      },
+      {
+        "title": "Systemic Precision",
+        "desc": "Building tokenized Figma libraries, Material Design 3 variables, and developer-ready design handoffs."
+      },
+      {
+        "title": "AI Workflow Acceleration",
+        "desc": "Harnessing structured LLM prompting to synthesize user insights, benchmark heuristics, and validate UX faster."
+      }
+    ],
+    "focusAreas": [
+      "Enterprise SaaS",
+      "Data Dashboards",
+      "Design Systems",
+      "E-Commerce UX",
+      "Mobile App Design",
+      "Prompt Engineering",
+      "Material Design 3",
+      "Accessibility (WCAG)"
+    ],
+    "facts": [
+      { "label": "Experience", "val": "1.5+ Years (Industry & Apprenticeship)" },
+      { "label": "Education", "val": "Calcutta University & Google UX Certified" },
+      { "label": "Primary Tooling", "val": "Figma, FigJam, Gemini, NotebookLM" },
+      { "label": "Location", "val": "Kolkata, India (Open to Remote / Relocation)" }
+    ]
+  },
+  "projects": [
+    {
+      "id": "real-estate-web",
+      "title": "Real Estate Website",
+      "category": "featured",
+      "categoryLabel": "Featured Project",
+      "desc": "A modern property discovery and investment platform featuring interactive neighborhood map filters, 3D tour previews, sticky mortgage calculations, and clean architectural cards.",
+      "tags": ["Figma", "UI/UX Design", "Responsive Web", "Property Discovery"],
+      "figmaUrl": "https://www.figma.com/design/LfTSZibvzVQYyTkgMLe0a2/-Aishika--real-estate-FP?node-id=0-1&p=f&t=bqDFZfFJ33o4iP9V-0",
+      "metrics": [
+        { "number": "4.9/5", "label": "User Usability Rating" },
+        { "number": "8+", "label": "Responsive Breakpoints" },
+        { "number": "100%", "label": "Custom Component Kit" }
+      ],
+      "problem": "Real estate websites often overwhelm buyers with disorganized filters, low-resolution media, and clunky calculation forms.",
+      "solution": "Engineered a card-based visual discovery UI with dual list/map split view, sticky price calculators, and seamless direct agent booking.",
+      "process": "Conducted competitive benchmarking, built modular property card components with micro-interactions, and tested mobile search usability.",
+      "deliverables": [
+        "Full Figma Design System",
+        "High-Fidelity Desktop & Mobile Prototypes",
+        "Custom Property Card Micro-Interactions",
+        "Map & Filter Component System"
+      ]
+    },
+    {
+      "id": "fitness-gym-web",
+      "title": "Gym Website",
+      "category": "featured",
+      "categoryLabel": "Featured Project",
+      "desc": "High-energy fitness portal and gym membership platform with dynamic workout tracking, trainer scheduling, class reservations, and interactive telemetry widgets.",
+      "tags": ["Figma", "UI/UX Design", "Fitness & Gym", "Gamification"],
+      "figmaUrl": "https://www.figma.com/design/msXjKozJ8SaVMFzxzXv8f6/Fitness?t=bqDFZfFJ33o4iP9V-0",
+      "metrics": [
+        { "number": "52%", "label": "Booking Conversion Boost" },
+        { "number": "15+", "label": "Micro-animations" },
+        { "number": "Adaptive", "label": "Tonal UI Themes" }
+      ],
+      "problem": "Gym members found tracking class schedules and coach availability cumbersome on generic booking platforms.",
+      "solution": "Crafted a vibrant visual design with interactive calendar widgets, streak tracking badges, and one-tap spot reservations.",
+      "process": "Created user personas for casual gym-goers vs. athletes, designed quick-booking modal flows, and defined motion design guidelines.",
+      "deliverables": [
+        "Full Figma Interactive Prototype",
+        "Motion UI Specifications",
+        "Trainer & Schedule Flow Kit",
+        "Responsive Mobile Views"
+      ]
+    },
+    {
+      "id": "beauty-ecommerce",
+      "title": "Beauty Product Purchasing Website",
+      "category": "featured",
+      "categoryLabel": "Featured Project",
+      "desc": "An elegant, high-conversion e-commerce storefront for beauty & skincare products, featuring curated product grids, shade selectors, ingredients transparency, and quick-checkout funnels.",
+      "tags": ["Figma", "E-Commerce UX", "Beauty & Cosmetics", "Product Catalog"],
+      "figmaUrl": "https://www.figma.com/design/sQuvi3s9yoGOEu8DZFvW3D/Beauty-Products?t=bqDFZfFJ33o4iP9V-0",
+      "metrics": [
+        { "number": "4.9★", "label": "Customer Experience Rating" },
+        { "number": "34%", "label": "Checkout Funnel Gain" },
+        { "number": "100%", "label": "Mobile-First Design" }
+      ],
+      "problem": "Online beauty consumers often experience decision fatigue when navigating dense skincare inventories without clear ingredient guides and visual shade finders.",
+      "solution": "Crafted a clean, luxurious interface with tactile beauty swatch selectors, customer review carousels, and an instant add-to-bag sticky drawer.",
+      "process": "Benchmarked luxury cosmetic e-commerce experiences, structured visual hierarchy around high-res product photography, and tested rapid 2-step checkout flows in Figma.",
+      "deliverables": [
+        "Full Figma Interactive Design File",
+        "Product Detail Screen Flows",
+        "Cart & Checkout UI System",
+        "Mobile Responsive Views"
+      ]
+    },
+    {
+      "id": "mobile-signup",
+      "title": "Mobile Sign-Up Screen Design",
+      "category": "featured",
+      "categoryLabel": "Featured Project",
+      "desc": "A sleek, ergonomic mobile authentication and sign-up flow designed during internship at Codsoft, focusing on low user friction, social OAuth integrations, and micro-interactions.",
+      "tags": ["Figma", "Mobile UI/UX", "Onboarding Flow", "Authentication"],
+      "figmaUrl": "https://www.figma.com/design/bUgJfOME4DCJhtYaWkjhNo/Codsoft-1?t=bqDFZfFJ33o4iP9V-0",
+      "metrics": [
+        { "number": "95%", "label": "Frictionless Flow Score" },
+        { "number": "3-Step", "label": "Guided Registration" },
+        { "number": "<45s", "label": "Avg Onboarding Time" }
+      ],
+      "problem": "Complex multi-field mobile registration forms cause high drop-off rates and user fatigue during initial app onboarding.",
+      "solution": "Architected a progressive, step-by-step mobile sign-up screen with clear visual feedback, social login buttons, inline validation, and accessible password toggles.",
+      "process": "Analyzed mobile UX best practices, created ergonomic thumb-zone wireframes, and prototyped smooth micro-transitions for form input states in Figma.",
+      "deliverables": [
+        "Figma Mobile UI Kit",
+        "Authentication & Onboarding Flow",
+        "Micro-interaction States",
+        "Interactive Mobile Prototype"
+      ]
+    },
+    {
+      "id": "coffee-ecommerce",
+      "title": "Coffee Purchasing Website",
+      "category": "featured",
+      "categoryLabel": "Featured Project",
+      "desc": "Sensory-driven e-commerce experience for specialty coffee lovers, featuring bean roast flavor profiles, subscription builders, and brewing guides.",
+      "tags": ["Figma", "E-Commerce UX", "Specialty Coffee", "Subscription Flow"],
+      "figmaUrl": "https://www.figma.com/design/DYW7rclHZUxMPKznecC15G/coffee?t=bqDFZfFJ33o4iP9V-0",
+      "metrics": [
+        { "number": "38%", "label": "Average Order Value Boost" },
+        { "number": "4.8★", "label": "Checkout Usability Score" },
+        { "number": "12+", "label": "Flavor Profile Radar Sets" }
+      ],
+      "problem": "Online coffee buyers struggle to gauge aroma, acidity, and roast levels through plain thumbnail grids.",
+      "solution": "Created an interactive flavor profile selector and customizable recurring subscription box builder with warm, artisanal aesthetics.",
+      "process": "Researched sensory e-commerce patterns, designed visual flavor radar cards, and simplified the multi-step checkout funnel in Figma.",
+      "deliverables": [
+        "Visual Identity & Moodboard",
+        "Figma E-Commerce Prototype",
+        "Checkout Flow Optimization Wireframes",
+        "Subscription Builder UI"
+      ]
+    },
+    {
+      "id": "hr-dashboard",
+      "title": "Enterprise HR Analytics Dashboard",
+      "category": "enterprise",
+      "categoryLabel": "Enterprise SaaS",
+      "desc": "A scalable enterprise workforce analytics and payroll dashboard adhering strictly to Material Design principles, component-based tokens, and dense data visualizations in Figma.",
+      "tags": ["Figma", "Material Design 3", "Enterprise UX", "Design Systems"],
+      "metrics": [
+        { "number": "42%", "label": "Task Speed Increase" },
+        { "number": "100%", "label": "Material 3 Compliance" },
+        { "number": "35k+", "label": "Active Daily Users" }
+      ],
+      "problem": "Enterprise HR managers faced fragmented systems for tracking workforce distribution, compliance, and payroll approval queues, creating operational bottlenecks.",
+      "solution": "Architected a unified component-based design system in Figma with auto-layout tokens, multi-tier filters, and contextual alert drawers for seamless employee management.",
+      "process": "Conducted stakeholder interviews, mapped end-to-end payroll approval user journeys, designed low-fidelity wireframes, established Material 3 token variables, and built high-fidelity interactive prototypes in Figma.",
+      "deliverables": [
+        "Atomic Design System Library",
+        "Interactive Figma Prototype",
+        "Responsive Desktop & Tablet Layouts",
+        "WCAG 2.2 AA Accessibility Spec"
+      ]
+    },
+    {
+      "id": "wf-to-df",
+      "title": "Workflow to Data Flow (WF → DF) Transformation",
+      "category": "enterprise",
+      "categoryLabel": "Systems Design",
+      "desc": "A strategic digital transformation initiative converting static, human-step business workflows into automated, reactive data-flow pipelines.",
+      "tags": ["Workflow Analysis", "Data Flow Design", "System Architecture", "Enterprise UX"],
+      "metrics": [
+        { "number": "78%", "label": "Automated Data Processing" },
+        { "number": "3.5x", "label": "Pipeline Velocity Gain" },
+        { "number": "0", "label": "Data Loss in Migration" }
+      ],
+      "problem": "Legacy operations relied on manual spreadsheet handoffs and static paperwork flowcharts, creating data silos and making real-time tracking impossible.",
+      "solution": "Designed visual data pipeline blueprints, state machines, and interface nodes that allow stakeholders to inspect real-time data transformations instead of manual checkpoints.",
+      "process": "Audited existing manual approval loops, mapped state transitions into reactive data streams, and created visual telemetry dashboard components.",
+      "deliverables": [
+        "WF to DF Mapping Matrix",
+        "State Transition Diagrams",
+        "Real-time Telemetry UI",
+        "Process Transformation Documentation"
+      ]
+    },
+    {
+      "id": "ai-prompt-engineering",
+      "title": "AI Research & NotebookLM Knowledge Base",
+      "category": "enterprise",
+      "categoryLabel": "AI & Knowledge Systems",
+      "desc": "Structured prompt frameworks for Gemini and curated NotebookLM knowledge architectures enabling executive decision extraction and enterprise research acceleration.",
+      "tags": ["Google Gemini", "NotebookLM", "Context Engineering", "Prompt Design"],
+      "metrics": [
+        { "number": "5x", "label": "Research Synthesis Speed" },
+        { "number": "94%", "label": "Doc Extraction Accuracy" },
+        { "number": "12+", "label": "Knowledge Bases Built" }
+      ],
+      "problem": "Cross-functional teams struggled to extract actionable intelligence from hundreds of dense PDFs, market reports, and internal policy documents.",
+      "solution": "Formulated multi-shot prompt schemas, chain-of-thought instructions, and indexed NotebookLM knowledge graphs with custom source groundings for instant semantic search.",
+      "process": "Created structured context templates for Gemini, curated domain-specific reference corpora in NotebookLM, and benchmarked output factual accuracy.",
+      "deliverables": [
+        "Enterprise Prompt Playbook",
+        "NotebookLM Source Architecture",
+        "Evaluation Benchmarks",
+        "Team Training Guides"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "company": "Habot Connect DMCC",
+      "role": "UI/UX Designer & Prompt Engineer",
+      "period": "October 2025 — Present",
+      "current": true,
+      "pillars": [
+        {
+          "title": "Enterprise UI & System Design",
+          "desc": "Designed comprehensive HR analytics dashboards, corporate portals, and enterprise workflows. Applied Material Design principles, component-based tokens, and responsive Figma libraries."
+        },
+        {
+          "title": "AI & Prompt Engineering",
+          "desc": "Developed structured prompt frameworks for Google Gemini and NotebookLM to assist teams with research analysis, documentation synthesis, and executive decision extraction."
+        },
+        {
+          "title": "WF to DF Transformation",
+          "desc": "Contributed to the core organizational initiative converting legacy manual business Workflows (WF) into automated, real-time reactive Data Flow (DF) structures."
+        }
+      ]
+    },
+    {
+      "id": "exp-2",
+      "company": "Codsoft",
+      "role": "UI/UX Designer (Internship)",
+      "period": "Aug 2025 – Oct 2025",
+      "current": false,
+      "pillars": [
+        {
+          "title": "Mobile App & Onboarding UI",
+          "desc": "Designed frictionless mobile user onboarding flows, authentication systems, and sign-up interfaces with focus on conversion optimization and user experience clarity."
+        },
+        {
+          "title": "Interactive Prototyping",
+          "desc": "Crafted high-fidelity micro-interactions and interactive component prototypes in Figma, testing navigation ergonomics and gestural transitions."
+        },
+        {
+          "title": "Usability & Design Iteration",
+          "desc": "Conducted heuristic evaluation and user flow testing to identify friction points and enhance screen-to-screen task completion speeds."
+        }
+      ]
+    },
+    {
+      "id": "exp-3",
+      "company": "Webskitters Technology Solutions Private Ltd.",
+      "role": "UI/UX Designer (Apprenticeship)",
+      "period": "Dec 2024 – Oct 2025",
+      "current": false,
+      "pillars": [
+        {
+          "title": "Web & E-Commerce Platforms",
+          "desc": "Conceptualized and designed responsive digital storefronts, landing pages, and web applications catering to diverse industry verticals including retail and fitness."
+        },
+        {
+          "title": "Component Systems & Figma Libraries",
+          "desc": "Built and organized structured component libraries, auto-layout UI blocks, and style guides to streamline project turnaround and maintain design coherence."
+        },
+        {
+          "title": "Developer Handoff & Collaboration",
+          "desc": "Worked directly alongside frontend engineering teams to ensure pixel-perfect fidelity, precise responsive breakpoints, and WCAG AA accessibility standards."
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-ui",
+      "category": "UI/UX Design",
+      "badge": "11 Capabilities",
+      "desc": "Translating complex workflows into intuitive user experiences through qualitative user research, ergonomic wireframing, enterprise dashboards, and scalable multi-platform design.",
+      "items": [
+        "User Research & Personas",
+        "User Flows & Wireframing",
+        "Information Architecture",
+        "Interactive Prototyping",
+        "Usability Testing & Heuristics",
+        "Responsive Web & Mobile",
+        "Enterprise SaaS Dashboards",
+        "Design Systems Architecture",
+        "Visual & Spatial UI Design",
+        "Micro-Interactions",
+        "Developer Handoff Specs"
+      ]
+    },
+    {
+      "id": "skill-ai",
+      "category": "AI & Prompt Engineering",
+      "badge": "9 Workflows",
+      "desc": "Architecting structured prompt frameworks, context injection pipelines, and LLM-accelerated research workflows for digital product teams.",
+      "items": [
+        "Structured Prompt Design",
+        "Context & Persona Framing",
+        "AI-Assisted UX Ideation",
+        "Information & Insight Extraction",
+        "Workflow Decision Mapping",
+        "Knowledge Base Architecture",
+        "Research Synthesis Automation",
+        "Prompt Evaluation & Testing",
+        "Few-Shot Pattern Engineering"
+      ]
+    },
+    {
+      "id": "skill-tools",
+      "category": "Tools & Software",
+      "badge": "Primary Stack",
+      "desc": "Expert tooling across rapid vector drafting, advanced component variables, and generative AI models.",
+      "items": [
+        "Figma & FigJam",
+        "Google Gemini Pro",
+        "Google NotebookLM",
+        "Adobe Photoshop",
+        "Adobe Illustrator"
+      ]
+    },
+    {
+      "id": "skill-standards",
+      "category": "Design Systems & Specs",
+      "badge": "Standards",
+      "desc": "Rigorous adherence to atomic design tokens, accessible color contrasts, and systematic UI libraries.",
+      "items": [
+        "Material Design 3",
+        "WCAG AA Accessibility",
+        "Typography Scalability",
+        "Color & Contrast Semantics",
+        "Spatial 8pt Grid Systems",
+        "Component Variable Sets",
+        "Consistent UI Patterns"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "title": "Google UX Design Professional Certificate",
+      "institution": "Coursera | Authorized by Google",
+      "period": "2024",
+      "desc": "Comprehensive 7-course program covering the complete UX lifecycle: user research, wireframing, high-fidelity prototypes in Figma, usability testing, and accessible multi-platform design.",
+      "extra": "Authorized by Google"
+    },
+    {
+      "id": "edu-2",
+      "title": "Bachelor's Degree",
+      "institution": "Calcutta University (2020 — 2023)",
+      "period": "2020 — 2023",
+      "desc": "Graduated with a CGPA of 7.07. Fostered analytical problem-solving skills, structured research methodologies, and multidisciplinary communications.",
+      "extra": "Higher Secondary: (2018 — 2020) | Score: 83%"
+    }
+  ]
+}
