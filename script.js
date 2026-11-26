@@ -1122,7 +1122,7 @@ function renderProjects(filter = "all") {
       </div>
       <div class="project-card-body">
         <h3 class="project-title">${p.title}</h3>
-        <p class="project-summary">${p.desc}</p>
+        <p class="project-summary">${getPlainSummaryPreview(p.desc)}</p>
         <div class="project-tags-list">
           ${p.tags.map(t => `<span class="glass-tag">${t}</span>`).join('')}
         </div>
@@ -1264,6 +1264,371 @@ function initProjectCarouselControls() {
   }
 }
 
+// --- Rich Text & Case Study Formatting Helpers ---
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatInlineMarkdown(escapedText) {
+  return escapedText
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/__(.+?)__/g, "<strong>$1</strong>")
+    .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, "<em>$1</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function formatCaseStudyText(rawText) {
+  if (!rawText) return "";
+  const lines = String(rawText).replace(/\r\n/g, "\n").split("\n");
+  const blocks = [];
+  let listType = null; // "ul" | "ol"
+  let listItems = [];
+
+  const flushList = () => {
+    if (!listType || listItems.length === 0) return;
+    blocks.push(`<${listType} class="case-study-list">${listItems.map(item => `<li>${formatInlineMarkdown(escapeHtml(item))}</li>`).join("")}</${listType}>`);
+    listType = null;
+    listItems = [];
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (!trimmed) {
+      flushList();
+      continue;
+    }
+
+    // Markdown headings: #, ##, ###
+    const mdHeadingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (mdHeadingMatch) {
+      flushList();
+      const level = mdHeadingMatch[1].length;
+      const cls = level <= 2 ? "case-study-heading" : "case-study-subheading";
+      blocks.push(`<h4 class="${cls}">${formatInlineMarkdown(escapeHtml(mdHeadingMatch[2]))}</h4>`);
+      continue;
+    }
+
+    // Bullet list items: •, -, *, –
+    const bulletMatch = trimmed.match(/^(?:•|-|\*|–|—)\s+(.+)$/);
+    if (bulletMatch) {
+      if (listType !== "ul") {
+        flushList();
+        listType = "ul";
+      }
+      listItems.push(bulletMatch[1]);
+      continue;
+    }
+
+    // Numbered section headings like "01. Project Overview" or "02. The Problem"
+    const numberedSectionMatch = trimmed.match(/^0\d\.\s+(.+)$/);
+    if (numberedSectionMatch && trimmed.length < 90 && !/[.!?]$/.test(trimmed)) {
+      flushList();
+      blocks.push(`<h4 class="case-study-heading">${formatInlineMarkdown(escapeHtml(trimmed))}</h4>`);
+      continue;
+    }
+
+    // Numbered list items like "1. First step"
+    const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+    if (olMatch) {
+      const nextTrimmed = (lines[i + 1] || "").trim();
+      const nextIsOl = /^\d+\.\s+/.test(nextTrimmed);
+      if (listType === "ol" || nextIsOl) {
+        if (listType !== "ol") {
+          flushList();
+          listType = "ol";
+        }
+        listItems.push(olMatch[1]);
+        continue;
+      }
+      // Single numbered heading like "1. Overview"
+      if (trimmed.length < 80 && !/[.!?]$/.test(trimmed)) {
+        flushList();
+        blocks.push(`<h4 class="case-study-heading">${formatInlineMarkdown(escapeHtml(trimmed))}</h4>`);
+        continue;
+      }
+    }
+
+    // Standalone short subheading (no ending punctuation, followed by non-empty content)
+    const nextLine = (lines[i + 1] || "").trim();
+    const isShortHeading =
+      trimmed.length <= 65 &&
+      !/[.,;!?]$/.test(trimmed) &&
+      nextLine.length > 0 &&
+      trimmed.split(/\s+/).length <= 8;
+
+    if (isShortHeading) {
+      flushList();
+      blocks.push(`<h5 class="case-study-subheading">${formatInlineMarkdown(escapeHtml(trimmed))}</h5>`);
+      continue;
+    }
+
+    flushList();
+    blocks.push(`<p class="case-study-p">${formatInlineMarkdown(escapeHtml(trimmed))}</p>`);
+  }
+
+  flushList();
+  return blocks.join("");
+}
+
+function sanitizeRichHtml(html) {
+  if (!html) return "";
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const allowedBlock = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "P", "UL", "OL", "LI", "BLOCKQUOTE"]);
+
+  function cleanNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return escapeHtml(node.textContent);
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+    const tag = node.tagName.toUpperCase();
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "OBJECT") return "";
+    if (tag === "BR") return "<br>";
+
+    let childrenHtml = "";
+    node.childNodes.forEach(child => {
+      childrenHtml += cleanNode(child);
+    });
+
+    if (tag === "H1" || tag === "H2") {
+      return childrenHtml.trim() ? `<h4 class="case-study-heading">${childrenHtml}</h4>` : "";
+    }
+    if (tag === "H3" || tag === "H4" || tag === "H5" || tag === "H6") {
+      // Preserve explicit heading level if it already has case-study-heading
+      const cls = node.classList?.contains("case-study-heading") ? "case-study-heading" : "case-study-subheading";
+      return childrenHtml.trim() ? `<${tag === "H4" ? "h4" : "h5"} class="${cls}">${childrenHtml}</${tag === "H4" ? "h4" : "h5"}>` : "";
+    }
+    if (tag === "P") {
+      return childrenHtml.trim() ? `<p class="case-study-p">${childrenHtml}</p>` : "";
+    }
+    if (tag === "DIV") {
+      if (!childrenHtml.trim()) return "";
+      if (/<(?:h[1-6]|p|ul|ol|li|blockquote)\b/i.test(childrenHtml)) return childrenHtml;
+      return `<p class="case-study-p">${childrenHtml}</p>`;
+    }
+    if (tag === "UL") {
+      return childrenHtml.trim() ? `<ul class="case-study-list">${childrenHtml}</ul>` : "";
+    }
+    if (tag === "OL") {
+      return childrenHtml.trim() ? `<ol class="case-study-list">${childrenHtml}</ol>` : "";
+    }
+    if (tag === "LI") {
+      // Unwrap nested <p> inside <li> (common in Google Docs)
+      const unwrapped = childrenHtml.replace(/<\/?p[^>]*>/gi, " ").trim();
+      return unwrapped ? `<li>${unwrapped}</li>` : "";
+    }
+    if (tag === "STRONG" || tag === "B") {
+      return childrenHtml ? `<strong>${childrenHtml}</strong>` : "";
+    }
+    if (tag === "EM" || tag === "I") {
+      return childrenHtml ? `<em>${childrenHtml}</em>` : "";
+    }
+    if (tag === "U") {
+      return childrenHtml ? `<u>${childrenHtml}</u>` : "";
+    }
+    if (tag === "CODE") {
+      return childrenHtml ? `<code>${childrenHtml}</code>` : "";
+    }
+    if (tag === "SPAN" && node.style) {
+      // Google Docs uses <span style="font-weight:700"> and <span style="font-style:italic">
+      let out = childrenHtml;
+      const fw = node.style.fontWeight;
+      if (fw === "bold" || parseInt(fw, 10) >= 600) out = `<strong>${out}</strong>`;
+      if (node.style.fontStyle === "italic") out = `<em>${out}</em>`;
+      return out;
+    }
+    if (allowedBlock.has(tag)) {
+      return `<${tag.toLowerCase()}>${childrenHtml}</${tag.toLowerCase()}>`;
+    }
+    return childrenHtml;
+  }
+
+  let result = "";
+  doc.body.childNodes.forEach(child => {
+    result += cleanNode(child);
+  });
+  return result.trim();
+}
+
+function formatCaseStudyContent(raw) {
+  if (!raw) return "";
+  const str = String(raw);
+  if (/<(?:p|div|h[1-6]|ul|ol|li|strong|em|br)\b/i.test(str)) {
+    return sanitizeRichHtml(str);
+  }
+  return formatCaseStudyText(str);
+}
+
+function getPlainSummaryPreview(rawText) {
+  if (!rawText) return "";
+  const str = String(rawText);
+  if (/<(?:p|div|h[1-6]|ul|ol|li|strong|em|br)\b/i.test(str)) {
+    const doc = new DOMParser().parseFromString(
+      str.replace(/<\/(p|div|h[1-6]|li|br)>/gi, " "),
+      "text/html"
+    );
+    return escapeHtml((doc.body.textContent || "").replace(/\s+/g, " ").trim());
+  }
+  return escapeHtml(
+    str
+      .replace(/\r\n/g, "\n")
+      .replace(/^#{1,4}\s+/gm, "")
+      .replace(/^(?:•|-|\*|–|—)\s+/gm, "")
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/__(.+?)__/g, "$1")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+}
+
+function htmlToFormattedText(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const lines = [];
+
+  function walk(node, inLi = false) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      return node.textContent;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+    const tag = node.tagName.toLowerCase();
+    if (tag === "br") return "\n";
+
+    const nextInLi = inLi || tag === "li";
+    let inner = "";
+    node.childNodes.forEach(child => {
+      inner += walk(child, nextInLi);
+    });
+
+    const clean = inner.replace(/\u00A0/g, " ").replace(/[ \t]+/g, " ");
+
+    if (tag === "h1" || tag === "h2") {
+      const t = clean.trim();
+      if (t) lines.push("", `## ${t}`, "");
+      return "";
+    }
+    if (tag === "h3" || tag === "h4" || tag === "h5" || tag === "h6") {
+      const t = clean.trim();
+      if (t) lines.push("", `### ${t}`, "");
+      return "";
+    }
+    if (tag === "li") {
+      const t = clean.trim();
+      if (t) lines.push(`- ${t}`);
+      return "";
+    }
+    if (tag === "ul" || tag === "ol") {
+      lines.push("");
+      return "";
+    }
+    if (tag === "p" || tag === "div") {
+      const t = clean.trim();
+      if (inLi) return t ? `${t} ` : "";
+      if (t) lines.push(t, "");
+      return "";
+    }
+    if (tag === "strong" || tag === "b") {
+      const t = clean.trim();
+      return t ? `**${t}**` : "";
+    }
+    return inner;
+  }
+
+  walk(doc.body);
+  const result = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return result || doc.body.textContent.trim();
+}
+
+function attachRichPasteHandlers(ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.richPasteBound) return;
+    el.dataset.richPasteBound = "true";
+    el.addEventListener("paste", e => {
+      const html = e.clipboardData?.getData("text/html");
+      if (!html || !/<(p|div|h[1-6]|ul|ol|li|br)\b/i.test(html)) return;
+      const formatted = htmlToFormattedText(html);
+      if (!formatted) return;
+      e.preventDefault();
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = el.value.slice(0, start) + formatted + el.value.slice(end);
+      el.selectionStart = el.selectionEnd = start + formatted.length;
+    });
+  });
+}
+
+function buildRichToolbarHTML(editorId) {
+  return `
+    <div class="rich-toolbar" role="toolbar" aria-label="Text formatting">
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'h2')" title="Section Heading">H2</button>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'h3')" title="Subheading">H3</button>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'p')" title="Normal Paragraph">P</button>
+      <span class="rich-toolbar-divider"></span>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'bold')" title="Bold (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'italic')" title="Italic (Ctrl+I)"><em>I</em></button>
+      <span class="rich-toolbar-divider"></span>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'ul')" title="Bullet List">• List</button>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'ol')" title="Numbered List">1. List</button>
+      <span class="rich-toolbar-spacer"></span>
+      <button type="button" class="rich-tool-btn" onmousedown="event.preventDefault()" onclick="applyVisualFormat('${editorId}', 'clear')" title="Clear Formatting">Clear</button>
+    </div>
+  `;
+}
+
+function applyVisualFormat(editorId, action) {
+  const editor = document.getElementById(editorId);
+  if (!editor) return;
+  editor.focus();
+
+  if (action === "bold") {
+    document.execCommand("bold", false, null);
+  } else if (action === "italic") {
+    document.execCommand("italic", false, null);
+  } else if (action === "ul") {
+    document.execCommand("insertUnorderedList", false, null);
+  } else if (action === "ol") {
+    document.execCommand("insertOrderedList", false, null);
+  } else if (action === "h2") {
+    document.execCommand("formatBlock", false, "h4");
+  } else if (action === "h3") {
+    document.execCommand("formatBlock", false, "h5");
+  } else if (action === "p") {
+    document.execCommand("formatBlock", false, "p");
+  } else if (action === "clear") {
+    document.execCommand("removeFormat", false, null);
+    document.execCommand("formatBlock", false, "p");
+  }
+}
+
+function attachVisualEditorPaste(editorId) {
+  const editor = document.getElementById(editorId);
+  if (!editor || editor.dataset.visualPasteBound) return;
+  editor.dataset.visualPasteBound = "true";
+  editor.addEventListener("paste", e => {
+    const html = e.clipboardData?.getData("text/html");
+    const plain = e.clipboardData?.getData("text/plain") || "";
+    e.preventDefault();
+    if (html && /<(?:p|div|h[1-6]|ul|ol|li|strong|b|em|i|br)\b/i.test(html)) {
+      const clean = sanitizeRichHtml(html);
+      if (clean) {
+        document.execCommand("insertHTML", false, clean);
+        return;
+      }
+    }
+    const formatted = formatCaseStudyText(plain);
+    if (formatted) {
+      document.execCommand("insertHTML", false, formatted);
+    }
+  });
+}
+
 // --- Case Study Modal ---
 function openProjectModal(id) {
   const currentList = portfolioData.projects || DEFAULT_PORTFOLIO_DATA.projects;
@@ -1315,7 +1680,7 @@ function openProjectModal(id) {
       <!-- Hero Header -->
       <div class="modal-hero-section">
         <h2 class="modal-title">${project.title}</h2>
-        <p class="modal-summary">${project.desc}</p>
+        <div class="modal-summary modal-rich-text">${formatCaseStudyContent(project.desc)}</div>
       </div>
 
       <!-- Key Results & Impact Grid -->
@@ -1342,7 +1707,7 @@ function openProjectModal(id) {
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <span>The Challenge</span>
             </div>
-            <p class="modal-card-text">${project.problem}</p>
+            <div class="modal-card-text modal-rich-text">${formatCaseStudyText(project.problem)}</div>
           </div>
 
           <div class="modal-card-solution">
@@ -1350,7 +1715,7 @@ function openProjectModal(id) {
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               <span>The Solution</span>
             </div>
-            <p class="modal-card-text">${project.solution}</p>
+            <div class="modal-card-text modal-rich-text">${formatCaseStudyText(project.solution)}</div>
           </div>
         </div>
       </div>
@@ -1365,7 +1730,7 @@ function openProjectModal(id) {
           <div class="modal-process-icon">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          <p class="modal-process-text">${project.process}</p>
+          <div class="modal-process-text modal-rich-text">${formatCaseStudyText(project.process)}</div>
         </div>
       </div>
 
@@ -2085,7 +2450,7 @@ function refreshAdminDashboardUI() {
               <span class="admin-nav-badge">${proj.category === 'featured' ? 'Featured' : 'Enterprise'}</span>
               ${proj.figmaUrl ? '<span class="glass-tag" style="font-size:0.72rem;">Figma</span>' : ''}
             </div>
-            <div class="admin-item-sub">${proj.desc}</div>
+            <div class="admin-item-sub">${getPlainSummaryPreview(proj.desc)}</div>
             <div class="admin-item-tags">
               ${(proj.tags || []).map(t => `<span class="glass-tag">${t}</span>`).join('')}
             </div>
@@ -2347,8 +2712,12 @@ function openItemDrawer(type, id = null) {
           <input type="url" id="drawerProjFigmaUrl" value="${proj.figmaUrl || ''}" placeholder="https://www.figma.com/design/...">
         </div>
         <div class="admin-form-group full-width">
-          <label for="drawerProjDesc">Summary Description</label>
-          <textarea id="drawerProjDesc" rows="3" required>${proj.desc || ''}</textarea>
+          <label for="drawerProjDescEditor">Summary / Case Study Description</label>
+          <div class="rich-editor-shell">
+            ${buildRichToolbarHTML('drawerProjDescEditor')}
+            <div id="drawerProjDescEditor" class="rich-editor-content modal-rich-text" contenteditable="true" data-placeholder="Paste from Google Docs/Notion or format with headings, bold, and bullet points...">${formatCaseStudyContent(proj.desc || '')}</div>
+          </div>
+          <small style="color:var(--text-muted); font-size:0.78rem; margin-top:0.25rem; display:block;">Visual editor: paste directly from Google Docs/Notion or use the toolbar above for headings, bold, and bullet lists.</small>
         </div>
         <div class="admin-form-group full-width">
           <label for="drawerProjTags">Tags (Comma-separated)</label>
@@ -2388,15 +2757,15 @@ function openItemDrawer(type, id = null) {
       <div class="admin-form-grid">
         <div class="admin-form-group full-width">
           <label for="drawerProjProblem">The Challenge / Problem</label>
-          <textarea id="drawerProjProblem" rows="2">${proj.problem || ''}</textarea>
+          <textarea id="drawerProjProblem" rows="4">${proj.problem || ''}</textarea>
         </div>
         <div class="admin-form-group full-width">
           <label for="drawerProjSolution">The Solution</label>
-          <textarea id="drawerProjSolution" rows="2">${proj.solution || ''}</textarea>
+          <textarea id="drawerProjSolution" rows="4">${proj.solution || ''}</textarea>
         </div>
         <div class="admin-form-group full-width">
           <label for="drawerProjProcess">Design & Research Methodology</label>
-          <textarea id="drawerProjProcess" rows="2">${proj.process || ''}</textarea>
+          <textarea id="drawerProjProcess" rows="4">${proj.process || ''}</textarea>
         </div>
         <div class="admin-form-group full-width">
           <label for="drawerProjDeliverables">Deliverables (One per line)</label>
@@ -2404,6 +2773,14 @@ function openItemDrawer(type, id = null) {
         </div>
       </div>
     `;
+    setTimeout(() => {
+      attachVisualEditorPaste("drawerProjDescEditor");
+      attachRichPasteHandlers([
+        "drawerProjProblem",
+        "drawerProjSolution",
+        "drawerProjProcess"
+      ]);
+    }, 0);
   } else if (type === "experience") {
     const exp = item || {
       id: "exp-" + Date.now(),
@@ -2587,12 +2964,15 @@ function handleDrawerSubmit(event) {
     const m3L = getVal("drawerProjM3Lbl");
     if (m3N || m3L) metrics.push({ number: m3N || "—", label: m3L || "Metric" });
 
+    const descEditor = document.getElementById("drawerProjDescEditor");
+    const rawDescHtml = descEditor ? sanitizeRichHtml(descEditor.innerHTML) : "";
+
     const updatedProject = {
       id: getVal("drawerProjId") || ("project-" + Date.now()),
       title: getVal("drawerProjTitle") || "Untitled Project",
       category: document.getElementById("drawerProjCategory")?.value || "featured",
       categoryLabel: getVal("drawerProjCategoryLabel") || "Featured Project",
-      desc: document.getElementById("drawerProjDesc")?.value.trim() || "",
+      desc: rawDescHtml,
       tags: tags,
       figmaUrl: getVal("drawerProjFigmaUrl"),
       metrics: metrics,
